@@ -1,0 +1,31 @@
+# Example CryptoInventory configuration.
+# Pass it explicitly:  python -m cryptoinventory scan ./target --config examples/cryptoinventory.toml
+# Configuration is never auto-loaded from the scanned repository.
+
+[scan]
+include = ["*.py"]
+exclude = ["tests/fixtures/*", "*_pb2.py"]
+exclude_dirs = ["third_party"]        # added to the built-in defaults
+use_default_excludes = true           # .git, venv, node_modules, __pycache__, build, dist, ...
+max_file_size_kb = 2048
+include_snippets = true
+
+[thresholds]
+min_rsa_key_bits = 2048               # also applies to DSA and DH
+min_ec_curve_bits = 224
+min_pbkdf2_iterations = 600000
+pbkdf2_high_risk_iterations = 10000
+min_bcrypt_rounds = 10
+min_argon2_memory_kib = 19456
+min_argon2_time_cost = 2
+min_token_bytes = 16
+
+[context]
+extra_sensitive_keywords = ["pin", "voucher"]
+extra_non_security_keywords = ["thumbnail"]
+
+[rules.CI-HASH-004]
+risk = "high"                         # re-grade a rule
+
+[rules.CI-CIPH-004]
+enabled = false                       # disable a rule

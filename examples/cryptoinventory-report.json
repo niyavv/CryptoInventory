@@ -1,0 +1,1862 @@
+{
+  "reportFormat": "cryptoinventory-cbom",
+  "reportFormatVersion": "1.0",
+  "serialNumber": "urn:uuid:9fb50b56-7240-43a7-9f8d-fbcc53f9f569",
+  "metadata": {
+    "timestamp": "2026-12-03T06:54:37.844863Z",
+    "tool": {
+      "name": "CryptoInventory",
+      "version": "0.1.0"
+    },
+    "project": {
+      "name": "sample_repo",
+      "bom-ref": "project"
+    },
+    "scan": {
+      "filesScanned": 7,
+      "filesSkipped": 0,
+      "filesWithErrors": 1,
+      "durationSeconds": 0.0068,
+      "ignoredNonSecurityRandomCalls": 3,
+      "minimumReportedRisk": "info",
+      "configuration": {
+        "include": [
+          "*.py"
+        ],
+        "exclude": [],
+        "excludeDirs": [
+          ".git",
+          ".hg",
+          ".svn",
+          "__pycache__",
+          "node_modules",
+          ".venv",
+          "venv",
+          "env",
+          ".env",
+          ".tox",
+          ".nox",
+          ".mypy_cache",
+          ".pytest_cache",
+          ".ruff_cache",
+          "site-packages",
+          ".eggs",
+          "*.egg-info",
+          "build",
+          "dist"
+        ],
+        "maxFileSizeBytes": 2097152,
+        "snippetsIncluded": true,
+        "thresholds": {
+          "min_rsa_key_bits": 2048,
+          "min_ec_curve_bits": 224,
+          "min_pbkdf2_iterations": 600000,
+          "pbkdf2_high_risk_iterations": 10000,
+          "min_bcrypt_rounds": 10,
+          "min_argon2_memory_kib": 19456,
+          "min_argon2_time_cost": 2,
+          "min_token_bytes": 16
+        },
+        "ruleOverrides": {}
+      }
+    },
+    "standard": {
+      "inspiredBy": "CycloneDX 1.6 Cryptography Bill of Materials (CBOM)",
+      "compliant": false,
+      "deviations": [
+        "Not a CycloneDX document: 'bomFormat'/'specVersion' are intentionally absent and the report is not validated against the CycloneDX schema.",
+        "'findings' (risk assessments) has no CycloneDX CBOM equivalent; CycloneDX would model these as 'vulnerabilities' with a different structure.",
+        "Algorithm parameters are reported in a free-form 'parameters' map instead of the typed CycloneDX fields (parameterSetIdentifier, curve, mode, padding, ...).",
+        "'quantumVulnerable' is a boolean simplification; CycloneDX uses 'nistQuantumSecurityLevel' and 'classicalSecurityLevel', which are not computed.",
+        "Only algorithm assets and libraries are inventoried; certificates, keys, protocols and related-crypto-material assets are not discovered.",
+        "Some primitives are approximate: 'unknown' is used for EC key generation whose purpose (signature vs. key agreement) cannot be determined statically.",
+        "Occurrence locations are paths relative to the scan root; no purl, version or dependency information is resolved for libraries."
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:block-cipher:3des",
+      "name": "3DES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameters": {
+            "mode": [
+              "CBC"
+            ]
+          },
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "pycryptodome"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/crypto_utils.py",
+            "line": 6,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "Crypto.Cipher.DES3",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 22,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "Crypto.Cipher.DES3.new",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:ae:aes",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameters": {
+            "key_bits": [
+              256
+            ],
+            "mode": [
+              "GCM"
+            ]
+          },
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "cryptography"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/secure.py",
+            "line": 13,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "cryptography.hazmat.primitives.ciphers.aead.AESGCM",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 20,
+            "column": 10,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.ciphers.aead.AESGCM.generate_key",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 22,
+            "column": 23,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.ciphers.aead.AESGCM",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:block-cipher:aes",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameters": {
+            "hardcoded_key": [
+              true
+            ],
+            "key_bits": [
+              128
+            ],
+            "mode": [
+              "ECB"
+            ]
+          },
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "pycryptodome"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/crypto_utils.py",
+            "line": 6,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "Crypto.Cipher.AES",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 13,
+            "column": 13,
+            "detectionMethod": "ast-call",
+            "api": "Crypto.Cipher.AES.new",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:kdf:argon2",
+      "name": "Argon2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "parameters": {},
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "argon2-cffi"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/secure.py",
+            "line": 10,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "argon2.PasswordHasher",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 16,
+            "column": 18,
+            "detectionMethod": "ast-call",
+            "api": "argon2.PasswordHasher",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:kdf:bcrypt",
+      "name": "Bcrypt",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "parameters": {
+            "rounds": [
+              12,
+              6
+            ]
+          },
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "bcrypt"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/auth.py",
+            "line": 7,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "bcrypt",
+            "confidence": "high"
+          },
+          {
+            "location": "app/auth.py",
+            "line": 23,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "bcrypt.hashpw",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 9,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "bcrypt",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 41,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "bcrypt.hashpw",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:block-cipher:des",
+      "name": "DES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameters": {
+            "mode": [
+              "CBC"
+            ]
+          },
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "pycryptodome"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/crypto_utils.py",
+            "line": 6,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "Crypto.Cipher.DES",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 18,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "Crypto.Cipher.DES.new",
+            "confidence": "high"
+          },
+          {
+            "location": "legacy/broken_syntax.py",
+            "line": 1,
+            "column": 0,
+            "detectionMethod": "regex-fallback",
+            "api": "Crypto.Cipher.DES",
+            "confidence": "low"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:unknown:ecc",
+      "name": "ECC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameters": {
+            "curve": [
+              "P-192",
+              "P-256"
+            ],
+            "curve_bits": [
+              192,
+              256
+            ]
+          },
+          "quantumVulnerable": true
+        }
+      },
+      "libraries": [
+        "cryptography"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/crypto_utils.py",
+            "line": 7,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "cryptography.hazmat.primitives.asymmetric.ec",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 30,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 12,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "cryptography.hazmat.primitives.asymmetric.ec",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 36,
+            "column": 15,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:mac:hmac",
+      "name": "HMAC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "parameters": {
+            "digest": [
+              "MD5",
+              "SHA-256"
+            ]
+          },
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "hmac"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/crypto_utils.py",
+            "line": 3,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "hmac",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 38,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "hmac.new",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 4,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "hmac",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 50,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "hmac.new",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:hash:md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameters": {
+            "usedforsecurity": [
+              false
+            ]
+          },
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "hashlib"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/auth.py",
+            "line": 14,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "hashlib.md5",
+            "confidence": "high"
+          },
+          {
+            "location": "app/checksums.py",
+            "line": 7,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "hashlib.md5",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:drbg:os-urandom",
+      "name": "os.urandom",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "parameters": {},
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "os"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/secure.py",
+            "line": 21,
+            "column": 12,
+            "detectionMethod": "ast-call",
+            "api": "os.urandom",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:kdf:pbkdf2",
+      "name": "PBKDF2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "parameters": {
+            "digest": [
+              "SHA-1",
+              "SHA-256"
+            ],
+            "digest_default": [
+              true
+            ],
+            "hardcoded_salt": [
+              true
+            ],
+            "iterations": [
+              1000,
+              600000
+            ]
+          },
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "cryptography",
+        "pycryptodome"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/auth.py",
+            "line": 8,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "Crypto.Protocol.KDF.PBKDF2",
+            "confidence": "high"
+          },
+          {
+            "location": "app/auth.py",
+            "line": 27,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "Crypto.Protocol.KDF.PBKDF2",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 14,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 45,
+            "column": 10,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:other:random-mersenne-twister",
+      "name": "random (Mersenne Twister)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "parameters": {},
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "random"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/auth.py",
+            "line": 18,
+            "column": 26,
+            "detectionMethod": "ast-call",
+            "api": "random.choice",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:drbg:random-systemrandom",
+      "name": "random.SystemRandom",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "parameters": {},
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "random"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/secure.py",
+            "line": 54,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "random.SystemRandom",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:pke:rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameters": {
+            "key_size": [
+              1024,
+              3072
+            ],
+            "padding": [
+              "PKCS1v15"
+            ],
+            "public_exponent": [
+              65537
+            ],
+            "purpose": [
+              "encryption"
+            ]
+          },
+          "quantumVulnerable": true
+        }
+      },
+      "libraries": [
+        "cryptography"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/crypto_utils.py",
+            "line": 7,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "cryptography.hazmat.primitives.asymmetric.rsa",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 26,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 34,
+            "column": 39,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 12,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "cryptography.hazmat.primitives.asymmetric.rsa",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 35,
+            "column": 14,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:drbg:secrets",
+      "name": "secrets",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "parameters": {
+            "nbytes": [
+              32
+            ]
+          },
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "secrets"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/secure.py",
+            "line": 7,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "secrets",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 31,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "secrets.token_urlsafe",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:hash:sha-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameters": {},
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "hashlib"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/checksums.py",
+            "line": 11,
+            "column": 16,
+            "detectionMethod": "ast-call",
+            "api": "hashlib.sha1",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:hash:sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameters": {},
+          "quantumVulnerable": false
+        }
+      },
+      "libraries": [
+        "hashlib"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/secure.py",
+            "line": 27,
+            "column": 15,
+            "detectionMethod": "ast-call",
+            "api": "hashlib.sha256",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "library:argon2-cffi",
+      "name": "argon2-cffi",
+      "modules": [
+        "argon2",
+        "argon2.PasswordHasher"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/secure.py",
+            "line": 10,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "argon2.PasswordHasher",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 16,
+            "column": 18,
+            "detectionMethod": "ast-call",
+            "api": "argon2.PasswordHasher",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "library:bcrypt",
+      "name": "bcrypt",
+      "modules": [
+        "bcrypt"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/auth.py",
+            "line": 7,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "bcrypt",
+            "confidence": "high"
+          },
+          {
+            "location": "app/auth.py",
+            "line": 23,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "bcrypt.hashpw",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 9,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "bcrypt",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 41,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "bcrypt.hashpw",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "library:cryptography",
+      "name": "cryptography",
+      "modules": [
+        "cryptography.hazmat.primitives.asymmetric.ec",
+        "cryptography.hazmat.primitives.asymmetric.padding",
+        "cryptography.hazmat.primitives.asymmetric.rsa",
+        "cryptography.hazmat.primitives.ciphers.aead",
+        "cryptography.hazmat.primitives.ciphers.aead.AESGCM",
+        "cryptography.hazmat.primitives.hashes",
+        "cryptography.hazmat.primitives.kdf.pbkdf2",
+        "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/crypto_utils.py",
+            "line": 7,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "cryptography.hazmat.primitives.asymmetric.ec",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 7,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "cryptography.hazmat.primitives.asymmetric.padding",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 7,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "cryptography.hazmat.primitives.asymmetric.rsa",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 26,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 30,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 34,
+            "column": 39,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 11,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "cryptography.hazmat.primitives.hashes",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 12,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "cryptography.hazmat.primitives.asymmetric.ec",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 12,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "cryptography.hazmat.primitives.asymmetric.rsa",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 13,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "cryptography.hazmat.primitives.ciphers.aead.AESGCM",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 14,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 20,
+            "column": 10,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.ciphers.aead.AESGCM.generate_key",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 22,
+            "column": 23,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.ciphers.aead.AESGCM",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 35,
+            "column": 14,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 36,
+            "column": 15,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 45,
+            "column": 10,
+            "detectionMethod": "ast-call",
+            "api": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "library:hashlib",
+      "name": "hashlib",
+      "modules": [
+        "hashlib"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/auth.py",
+            "line": 3,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "hashlib",
+            "confidence": "high"
+          },
+          {
+            "location": "app/auth.py",
+            "line": 14,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "hashlib.md5",
+            "confidence": "high"
+          },
+          {
+            "location": "app/checksums.py",
+            "line": 3,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "hashlib",
+            "confidence": "high"
+          },
+          {
+            "location": "app/checksums.py",
+            "line": 7,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "hashlib.md5",
+            "confidence": "high"
+          },
+          {
+            "location": "app/checksums.py",
+            "line": 11,
+            "column": 16,
+            "detectionMethod": "ast-call",
+            "api": "hashlib.sha1",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 4,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "hashlib",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 3,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "hashlib",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 27,
+            "column": 15,
+            "detectionMethod": "ast-call",
+            "api": "hashlib.sha256",
+            "confidence": "high"
+          },
+          {
+            "location": "legacy/broken_syntax.py",
+            "line": 2,
+            "column": 0,
+            "detectionMethod": "regex-fallback",
+            "api": "hashlib",
+            "confidence": "low"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "library:hmac",
+      "name": "hmac",
+      "modules": [
+        "hmac"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/crypto_utils.py",
+            "line": 3,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "hmac",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 38,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "hmac.new",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 4,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "hmac",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 50,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "hmac.new",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "library:os",
+      "name": "os",
+      "modules": [
+        "os"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/secure.py",
+            "line": 21,
+            "column": 12,
+            "detectionMethod": "ast-call",
+            "api": "os.urandom",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "library:pycryptodome",
+      "name": "pycryptodome",
+      "modules": [
+        "Crypto.Cipher.AES",
+        "Crypto.Cipher.DES",
+        "Crypto.Cipher.DES3",
+        "Crypto.Protocol.KDF",
+        "Crypto.Protocol.KDF.PBKDF2"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/auth.py",
+            "line": 8,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "Crypto.Protocol.KDF.PBKDF2",
+            "confidence": "high"
+          },
+          {
+            "location": "app/auth.py",
+            "line": 27,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "Crypto.Protocol.KDF.PBKDF2",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 6,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "Crypto.Cipher.AES",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 6,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "Crypto.Cipher.DES",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 6,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "Crypto.Cipher.DES3",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 13,
+            "column": 13,
+            "detectionMethod": "ast-call",
+            "api": "Crypto.Cipher.AES.new",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 18,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "Crypto.Cipher.DES.new",
+            "confidence": "high"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 22,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "Crypto.Cipher.DES3.new",
+            "confidence": "high"
+          },
+          {
+            "location": "legacy/broken_syntax.py",
+            "line": 1,
+            "column": 0,
+            "detectionMethod": "regex-fallback",
+            "api": "Crypto.Cipher.DES",
+            "confidence": "low"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "library:random",
+      "name": "random",
+      "modules": [
+        "random"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/auth.py",
+            "line": 18,
+            "column": 26,
+            "detectionMethod": "ast-call",
+            "api": "random.choice",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 54,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "random.SystemRandom",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "library:secrets",
+      "name": "secrets",
+      "modules": [
+        "secrets"
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/secure.py",
+            "line": 7,
+            "column": 0,
+            "detectionMethod": "ast-import",
+            "api": "secrets",
+            "confidence": "high"
+          },
+          {
+            "location": "app/secure.py",
+            "line": 31,
+            "column": 11,
+            "detectionMethod": "ast-call",
+            "api": "secrets.token_urlsafe",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "b2cf4c5458e03eb8",
+      "ruleId": "CI-HASH-002",
+      "title": "MD5 used in a security-sensitive context",
+      "algorithm": "MD5",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "location": {
+        "file": "app/auth.py",
+        "line": 14,
+        "column": 11
+      },
+      "detectionMethod": "ast-call",
+      "risk": "high",
+      "category": "deprecated-algorithm",
+      "confidence": "high",
+      "explanation": "MD5 is cryptographically broken (practical collision attacks) and far too fast for protecting secrets. Surrounding identifiers indicate a security purpose: argument 'password', enclosing function 'hash_password'.",
+      "remediation": "For passwords use Argon2id, scrypt or bcrypt. For integrity or signatures use SHA-256 or stronger; for keyed integrity use HMAC-SHA-256.",
+      "cwe": [
+        "CWE-328"
+      ],
+      "references": [
+        "RFC 6151",
+        "NIST SP 800-131A Rev. 2"
+      ],
+      "assetRef": "crypto:hash:md5",
+      "contextEvidence": [
+        "argument 'password'",
+        "enclosing function 'hash_password'"
+      ],
+      "snippet": "return hashlib.md5(password.encode()).hexdigest()"
+    },
+    {
+      "id": "6ceb29eb417f80fd",
+      "ruleId": "CI-RNG-001",
+      "title": "Non-cryptographic PRNG used in a security context",
+      "algorithm": "random (Mersenne Twister)",
+      "library": "random",
+      "api": "random.choice",
+      "location": {
+        "file": "app/auth.py",
+        "line": 18,
+        "column": 26
+      },
+      "detectionMethod": "ast-call",
+      "risk": "high",
+      "category": "insecure-randomness",
+      "confidence": "high",
+      "explanation": "The random module uses the Mersenne Twister, whose output is predictable after observing 624 outputs. Identifiers indicate a security purpose: assignment target 'reset_token', enclosing function 'generate_reset_token'.",
+      "remediation": "Use the secrets module (secrets.token_urlsafe, secrets.token_bytes, secrets.choice) or random.SystemRandom for security-sensitive values.",
+      "cwe": [
+        "CWE-338"
+      ],
+      "references": [
+        "Python docs: random module security warning"
+      ],
+      "assetRef": "crypto:other:random-mersenne-twister",
+      "contextEvidence": [
+        "assignment target 'reset_token'",
+        "enclosing function 'generate_reset_token'"
+      ],
+      "snippet": "reset_token = \"\".join(random.choice(ALPHABET) for _ in range(32))"
+    },
+    {
+      "id": "5244d1b8f68a2e70",
+      "ruleId": "CI-KDF-001",
+      "title": "PBKDF2 iteration count far too low",
+      "algorithm": "PBKDF2",
+      "library": "pycryptodome",
+      "api": "Crypto.Protocol.KDF.PBKDF2",
+      "location": {
+        "file": "app/auth.py",
+        "line": 27,
+        "column": 11
+      },
+      "detectionMethod": "ast-call",
+      "risk": "high",
+      "category": "weak-configuration",
+      "confidence": "high",
+      "explanation": "PBKDF2 is configured with 1000 iterations (library default), below 10000. Derived keys or password hashes can be brute-forced quickly.",
+      "remediation": "Use at least 600,000 iterations for PBKDF2-HMAC-SHA256 (OWASP 2023), or migrate to Argon2id.",
+      "cwe": [
+        "CWE-916"
+      ],
+      "references": [
+        "OWASP Password Storage Cheat Sheet"
+      ],
+      "assetRef": "crypto:kdf:pbkdf2",
+      "contextEvidence": [
+        "argument 'passphrase'",
+        "enclosing function 'derive_key'"
+      ],
+      "snippet": "return PBKDF2(passphrase, b\"<redacted len=17>\", 32)"
+    },
+    {
+      "id": "0e35b298347eb88d",
+      "ruleId": "CI-CIPH-010",
+      "title": "ECB block cipher mode",
+      "algorithm": "AES",
+      "library": "pycryptodome",
+      "api": "Crypto.Cipher.AES.new",
+      "location": {
+        "file": "app/crypto_utils.py",
+        "line": 13,
+        "column": 13
+      },
+      "detectionMethod": "ast-call",
+      "risk": "high",
+      "category": "weak-configuration",
+      "confidence": "high",
+      "explanation": "ECB mode encrypts identical plaintext blocks to identical ciphertext blocks, leaking data patterns, and provides no integrity protection - regardless of the cipher's strength.",
+      "remediation": "Use an authenticated mode such as AES-GCM (cryptography's AESGCM) or ChaCha20-Poly1305 with a unique nonce per message.",
+      "cwe": [
+        "CWE-327"
+      ],
+      "references": [
+        "NIST SP 800-38A"
+      ],
+      "assetRef": "crypto:block-cipher:aes",
+      "contextEvidence": [],
+      "snippet": "cipher = AES.new(b\"<redacted len=16>\", AES.MODE_ECB)"
+    },
+    {
+      "id": "6ea8d5867ef05e9f",
+      "ruleId": "CI-KEY-001",
+      "title": "Hard-coded cryptographic key",
+      "algorithm": "AES",
+      "library": "pycryptodome",
+      "api": "Crypto.Cipher.AES.new",
+      "location": {
+        "file": "app/crypto_utils.py",
+        "line": 13,
+        "column": 13
+      },
+      "detectionMethod": "ast-call",
+      "risk": "high",
+      "category": "hardcoded-secret",
+      "confidence": "high",
+      "explanation": "A key for AES is supplied as a literal in source code. Anyone with access to the code (or its history) can recover it. The key value is not included in this report.",
+      "remediation": "Load keys from a secrets manager, KMS/HSM or environment-specific configuration; rotate the exposed key and purge it from version control history.",
+      "cwe": [
+        "CWE-321",
+        "CWE-798"
+      ],
+      "references": [],
+      "assetRef": "crypto:block-cipher:aes",
+      "contextEvidence": [],
+      "snippet": "cipher = AES.new(b\"<redacted len=16>\", AES.MODE_ECB)"
+    },
+    {
+      "id": "ee8f5c173e8a7b29",
+      "ruleId": "CI-CIPH-001",
+      "title": "DES cipher",
+      "algorithm": "DES",
+      "library": "pycryptodome",
+      "api": "Crypto.Cipher.DES.new",
+      "location": {
+        "file": "app/crypto_utils.py",
+        "line": 18,
+        "column": 11
+      },
+      "detectionMethod": "ast-call",
+      "risk": "high",
+      "category": "deprecated-algorithm",
+      "confidence": "high",
+      "explanation": "Single DES has a 56-bit effective key and can be brute-forced with commodity hardware. It has been withdrawn by NIST.",
+      "remediation": "Replace with AES-256-GCM or ChaCha20-Poly1305 (cryptography's AESGCM / ChaCha20Poly1305).",
+      "cwe": [
+        "CWE-327"
+      ],
+      "references": [
+        "NIST SP 800-131A Rev. 2"
+      ],
+      "assetRef": "crypto:block-cipher:des",
+      "contextEvidence": [
+        "argument 'key'"
+      ],
+      "snippet": "return DES.new(key, DES.MODE_CBC).encrypt(data)"
+    },
+    {
+      "id": "bfe5a7f094cd2685",
+      "ruleId": "CI-ASYM-001",
+      "title": "RSA key size below minimum",
+      "algorithm": "RSA",
+      "library": "cryptography",
+      "api": "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key",
+      "location": {
+        "file": "app/crypto_utils.py",
+        "line": 26,
+        "column": 11
+      },
+      "detectionMethod": "ast-call",
+      "risk": "high",
+      "category": "weak-configuration",
+      "confidence": "high",
+      "explanation": "RSA is configured with a 1024-bit key, below the configured minimum of 2048 bits. Keys this small no longer provide adequate security.",
+      "remediation": "Use at least 2048-bit keys (3072 bits for protection beyond 2030), or move to elliptic-curve algorithms such as Ed25519 / P-256.",
+      "cwe": [
+        "CWE-326"
+      ],
+      "references": [
+        "NIST SP 800-131A Rev. 2",
+        "NIST SP 800-57 Part 1"
+      ],
+      "assetRef": "crypto:pke:rsa",
+      "contextEvidence": [],
+      "snippet": "return rsa.generate_private_key(public_exponent=65537, key_size=1024)"
+    },
+    {
+      "id": "1e6a8eba3d46d8b4",
+      "ruleId": "CI-ECC-001",
+      "title": "Elliptic curve below minimum strength",
+      "algorithm": "ECC",
+      "library": "cryptography",
+      "api": "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key",
+      "location": {
+        "file": "app/crypto_utils.py",
+        "line": 30,
+        "column": 11
+      },
+      "detectionMethod": "ast-call",
+      "risk": "high",
+      "category": "weak-configuration",
+      "confidence": "high",
+      "explanation": "The curve P-192 provides about 192 bits of key size, below the configured minimum of 224.",
+      "remediation": "Use P-256, P-384, Ed25519 or X25519. For python-ecdsa, always pass an explicit curve (its default is NIST P-192).",
+      "cwe": [
+        "CWE-326"
+      ],
+      "references": [
+        "NIST SP 800-131A Rev. 2"
+      ],
+      "assetRef": "crypto:unknown:ecc",
+      "contextEvidence": [],
+      "snippet": "return ec.generate_private_key(ec.SECP192R1())"
+    },
+    {
+      "id": "9fa325e372434bb1",
+      "ruleId": "CI-KDF-010",
+      "title": "Bcrypt work factor below minimum",
+      "algorithm": "Bcrypt",
+      "library": "bcrypt",
+      "api": "bcrypt.hashpw",
+      "location": {
+        "file": "app/auth.py",
+        "line": 23,
+        "column": 11
+      },
+      "detectionMethod": "ast-call",
+      "risk": "medium",
+      "category": "weak-configuration",
+      "confidence": "high",
+      "explanation": "bcrypt is configured with 6 rounds (cost factor), below the configured minimum of 10.",
+      "remediation": "Use a cost factor of at least 10 (12 is the library default) and re-hash on next login.",
+      "cwe": [
+        "CWE-916"
+      ],
+      "references": [
+        "OWASP Password Storage Cheat Sheet"
+      ],
+      "assetRef": "crypto:kdf:bcrypt",
+      "contextEvidence": [
+        "argument 'pw'"
+      ],
+      "snippet": "return bcrypt.hashpw(pw, bcrypt.gensalt(rounds=6))"
+    },
+    {
+      "id": "20a615ae6d68c948",
+      "ruleId": "CI-KDF-005",
+      "title": "Hard-coded salt",
+      "algorithm": "PBKDF2",
+      "library": "pycryptodome",
+      "api": "Crypto.Protocol.KDF.PBKDF2",
+      "location": {
+        "file": "app/auth.py",
+        "line": 27,
+        "column": 11
+      },
+      "detectionMethod": "ast-call",
+      "risk": "medium",
+      "category": "weak-configuration",
+      "confidence": "high",
+      "explanation": "A constant salt is passed to PBKDF2. A fixed salt allows precomputation attacks and makes identical inputs produce identical outputs across users.",
+      "remediation": "Generate a unique random salt per secret (e.g. secrets.token_bytes(16)) and store it alongside the derived value.",
+      "cwe": [
+        "CWE-760"
+      ],
+      "references": [
+        "OWASP Password Storage Cheat Sheet"
+      ],
+      "assetRef": "crypto:kdf:pbkdf2",
+      "contextEvidence": [
+        "argument 'passphrase'",
+        "enclosing function 'derive_key'"
+      ],
+      "snippet": "return PBKDF2(passphrase, b\"<redacted len=17>\", 32)"
+    },
+    {
+      "id": "88cdbc3c7ee7e2f2",
+      "ruleId": "CI-CIPH-002",
+      "title": "Triple DES (3DES) cipher",
+      "algorithm": "3DES",
+      "library": "pycryptodome",
+      "api": "Crypto.Cipher.DES3.new",
+      "location": {
+        "file": "app/crypto_utils.py",
+        "line": 22,
+        "column": 11
+      },
+      "detectionMethod": "ast-call",
+      "risk": "medium",
+      "category": "deprecated-algorithm",
+      "confidence": "high",
+      "explanation": "3DES uses a 64-bit block size (vulnerable to Sweet32-style birthday attacks) and NIST disallowed it for encryption after 2023. Decrypting legacy data may still be acceptable.",
+      "remediation": "Use AES-256-GCM for new encryption; restrict 3DES to decrypting legacy data during migration.",
+      "cwe": [
+        "CWE-327"
+      ],
+      "references": [
+        "NIST SP 800-131A Rev. 2",
+        "CVE-2016-2183 (Sweet32)"
+      ],
+      "assetRef": "crypto:block-cipher:3des",
+      "contextEvidence": [
+        "argument 'key'",
+        "argument 'iv'"
+      ],
+      "snippet": "return DES3.new(key, DES3.MODE_CBC, iv).encrypt(data)"
+    },
+    {
+      "id": "ea33cf4a8973f173",
+      "ruleId": "CI-ASYM-003",
+      "title": "RSA PKCS#1 v1.5 encryption padding",
+      "algorithm": "RSA",
+      "library": "cryptography",
+      "api": "cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15",
+      "location": {
+        "file": "app/crypto_utils.py",
+        "line": 34,
+        "column": 39
+      },
+      "detectionMethod": "ast-call",
+      "risk": "medium",
+      "category": "weak-configuration",
+      "confidence": "high",
+      "explanation": "PKCS#1 v1.5 padding is used for RSA encryption. It is vulnerable to padding-oracle attacks (Bleichenbacher) when decryption errors are observable.",
+      "remediation": "Use RSA-OAEP with SHA-256 for encryption, or prefer hybrid encryption with an AEAD cipher.",
+      "cwe": [
+        "CWE-780"
+      ],
+      "references": [
+        "RFC 8017"
+      ],
+      "assetRef": "crypto:pke:rsa",
+      "contextEvidence": [],
+      "snippet": "return public_key.encrypt(message, padding.PKCS1v15())"
+    },
+    {
+      "id": "c20e1491ddd405d8",
+      "ruleId": "CI-KDF-003",
+      "title": "PBKDF2 with legacy PRF",
+      "algorithm": "PBKDF2",
+      "library": "pycryptodome",
+      "api": "Crypto.Protocol.KDF.PBKDF2",
+      "location": {
+        "file": "app/auth.py",
+        "line": 27,
+        "column": 11
+      },
+      "detectionMethod": "ast-call",
+      "risk": "low",
+      "category": "weak-configuration",
+      "confidence": "high",
+      "explanation": "PBKDF2 uses HMAC-SHA-1 as its PRF. HMAC-SHA-1 is not practically broken in this role, but it is deprecated by policy and needs far higher iteration counts for equal strength.",
+      "remediation": "Use PBKDF2-HMAC-SHA256 or SHA-512 (or Argon2id). For PyCryptodome, pass hmac_hash_module=SHA256 explicitly - the default is SHA-1.",
+      "cwe": [
+        "CWE-327"
+      ],
+      "references": [
+        "OWASP Password Storage Cheat Sheet"
+      ],
+      "assetRef": "crypto:kdf:pbkdf2",
+      "contextEvidence": [
+        "argument 'passphrase'",
+        "enclosing function 'derive_key'"
+      ],
+      "snippet": "return PBKDF2(passphrase, b\"<redacted len=17>\", 32)"
+    },
+    {
+      "id": "79f524ca8727519a",
+      "ruleId": "CI-HASH-013",
+      "title": "SHA-1 used in an apparently non-security context",
+      "algorithm": "SHA-1",
+      "library": "hashlib",
+      "api": "hashlib.sha1",
+      "location": {
+        "file": "app/checksums.py",
+        "line": 11,
+        "column": 16
+      },
+      "detectionMethod": "ast-call",
+      "risk": "low",
+      "category": "context-dependent",
+      "confidence": "high",
+      "explanation": "SHA-1 is deprecated for security use, but surrounding identifiers suggest a non-security purpose (assignment target 'cache_key', enclosing function 'cache_key'). Risk depends on whether an attacker can influence the hashed data.",
+      "remediation": "If the hash is only a checksum or cache key, pass usedforsecurity=False to document intent. Otherwise migrate to SHA-256 or stronger.",
+      "cwe": [
+        "CWE-328"
+      ],
+      "references": [
+        "RFC 6194",
+        "NIST SP 800-131A Rev. 2",
+        "SHAttered (2017)"
+      ],
+      "assetRef": "crypto:hash:sha-1",
+      "contextEvidence": [
+        "assignment target 'cache_key'",
+        "enclosing function 'cache_key'"
+      ],
+      "snippet": "cache_key = hashlib.sha1(url.encode()).hexdigest()"
+    },
+    {
+      "id": "fdf136c4f4abcd42",
+      "ruleId": "CI-MAC-001",
+      "title": "HMAC with legacy hash MD5",
+      "algorithm": "HMAC",
+      "library": "hmac",
+      "api": "hmac.new",
+      "location": {
+        "file": "app/crypto_utils.py",
+        "line": 38,
+        "column": 11
+      },
+      "detectionMethod": "ast-call",
+      "risk": "low",
+      "category": "context-dependent",
+      "confidence": "high",
+      "explanation": "HMAC is used with MD5. HMAC-MD5 is not practically broken, because HMAC does not rely on collision resistance, but MD5 is deprecated and may fail compliance reviews.",
+      "remediation": "Use HMAC-SHA-256. For PyCryptodome, pass digestmod explicitly - HMAC.new defaults to MD5.",
+      "cwe": [
+        "CWE-327"
+      ],
+      "references": [
+        "RFC 6151"
+      ],
+      "assetRef": "crypto:mac:hmac",
+      "contextEvidence": [
+        "argument 'key'"
+      ],
+      "snippet": "return hmac.new(key, message, hashlib.md5).hexdigest()"
+    },
+    {
+      "id": "ee87ae88e85c933f",
+      "ruleId": "CI-HASH-001",
+      "title": "MD5 explicitly marked as not used for security",
+      "algorithm": "MD5",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "location": {
+        "file": "app/checksums.py",
+        "line": 7,
+        "column": 11
+      },
+      "detectionMethod": "ast-call",
+      "risk": "info",
+      "category": "deprecated-algorithm",
+      "confidence": "high",
+      "explanation": "MD5 is called with usedforsecurity=False, declaring a non-security purpose (e.g. checksums or cache keys). This is acceptable; it is inventoried for completeness.",
+      "remediation": "No action required. Keep usedforsecurity=False so the intent stays explicit and the call keeps working on FIPS-restricted builds.",
+      "cwe": [
+        "CWE-328"
+      ],
+      "references": [
+        "RFC 6151",
+        "NIST SP 800-131A Rev. 2"
+      ],
+      "assetRef": "crypto:hash:md5",
+      "contextEvidence": [
+        "enclosing function 'content_etag'"
+      ],
+      "snippet": "return hashlib.md5(body, usedforsecurity=False).hexdigest()"
+    }
+  ],
+  "summary": {
+    "totalFindings": 16,
+    "byRisk": {
+      "critical": 0,
+      "high": 8,
+      "medium": 4,
+      "low": 3,
+      "info": 1
+    },
+    "byCategory": {
+      "deprecated-algorithm": 4,
+      "weak-configuration": 8,
+      "context-dependent": 2,
+      "insecure-randomness": 1,
+      "hardcoded-secret": 1
+    },
+    "highestRisk": "high",
+    "totalAssets": 17,
+    "totalLibraries": 9,
+    "quantumVulnerableAssets": 2
+  },
+  "errors": [
+    {
+      "file": "legacy/broken_syntax.py",
+      "kind": "syntax-error",
+      "message": "line 4: Missing parentheses in call to 'print'. Did you mean print(...)?"
+    }
+  ],
+  "skipped": []
+}

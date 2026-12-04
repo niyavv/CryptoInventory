@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cryptoinventory/cryptoinventory/schema/report-1.0.schema.json",
+  "title": "CryptoInventory CBOM-inspired report",
+  "description": "Report format 1.0. Inspired by, but not compliant with, the CycloneDX 1.6 CBOM.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reportFormat", "reportFormatVersion", "serialNumber", "metadata", "components", "findings", "summary", "errors", "skipped"],
+  "$defs": {
+    "risk": {"enum": ["critical", "high", "medium", "low", "info"]},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "method": {"enum": ["ast-import", "ast-call", "ast-reference", "regex-fallback"]},
+    "category": {"enum": ["deprecated-algorithm", "weak-configuration", "context-dependent", "insecure-randomness", "hardcoded-secret"]},
+    "primitive": {"enum": ["hash", "block-cipher", "stream-cipher", "ae", "mac", "kdf", "pke", "signature", "key-agree", "drbg", "other", "unknown"]},
+    "relativePath": {"type": "string", "minLength": 1, "not": {"pattern": "^(/|[A-Za-z]:\\\\)"}},
+    "paramValue": {"type": ["integer", "string", "boolean", "null"]},
+    "occurrence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["location", "line", "column", "detectionMethod", "api", "confidence"],
+      "properties": {
+        "location": {"$ref": "#/$defs/relativePath"},
+        "line": {"type": "integer", "minimum": 0},
+        "column": {"type": "integer", "minimum": 0},
+        "detectionMethod": {"$ref": "#/$defs/method"},
+        "api": {"type": "string"},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["occurrences"],
+      "properties": {"occurrences": {"type": "array", "items": {"$ref": "#/$defs/occurrence"}}}
+    },
+    "cryptoAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "bom-ref", "name", "cryptoProperties", "libraries", "evidence"],
+      "properties": {
+        "type": {"const": "cryptographic-asset"},
+        "bom-ref": {"type": "string", "pattern": "^crypto:"},
+        "name": {"type": "string", "minLength": 1},
+        "cryptoProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["assetType", "algorithmProperties"],
+          "properties": {
+            "assetType": {"const": "algorithm"},
+            "algorithmProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["primitive", "parameters", "quantumVulnerable"],
+              "properties": {
+                "primitive": {"$ref": "#/$defs/primitive"},
+                "parameters": {"type": "object", "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/paramValue"}}},
+                "quantumVulnerable": {"type": "boolean"}
+              }
+            }
+          }
+        },
+        "libraries": {"type": "array", "items": {"type": "string"}},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      }
+    },
+    "library": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "bom-ref", "name", "modules", "evidence"],
+      "properties": {
+        "type": {"const": "library"},
+        "bom-ref": {"type": "string", "pattern": "^library:"},
+        "name": {"type": "string", "minLength": 1},
+        "modules": {"type": "array", "items": {"type": "string"}},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "ruleId", "title", "algorithm", "library", "api", "location", "detectionMethod", "risk", "category", "confidence", "explanation", "remediation", "cwe", "references", "assetRef", "contextEvidence", "snippet"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        "ruleId": {"type": "string", "pattern": "^CI-[A-Z]+-[0-9]{3}$"},
+        "title": {"type": "string", "minLength": 1},
+        "algorithm": {"type": "string", "minLength": 1},
+        "library": {"type": "string"},
+        "api": {"type": "string"},
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["file", "line", "column"],
+          "properties": {
+            "file": {"$ref": "#/$defs/relativePath"},
+            "line": {"type": "integer", "minimum": 0},
+            "column": {"type": "integer", "minimum": 0}
+          }
+        },
+        "detectionMethod": {"$ref": "#/$defs/method"},
+        "risk": {"$ref": "#/$defs/risk"},
+        "category": {"$ref": "#/$defs/category"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "explanation": {"type": "string", "minLength": 1},
+        "remediation": {"type": "string", "minLength": 1},
+        "cwe": {"type": "array", "items": {"type": "string", "pattern": "^CWE-[0-9]+$"}},
+        "references": {"type": "array", "items": {"type": "string"}},
+        "assetRef": {"type": "string", "pattern": "^crypto:"},
+        "contextEvidence": {"type": "array", "items": {"type": "string"}},
+        "snippet": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "properties": {
+    "reportFormat": {"const": "cryptoinventory-cbom"},
+    "reportFormatVersion": {"const": "1.0"},
+    "serialNumber": {"type": "string", "pattern": "^urn:uuid:[0-9a-f-]{36}$"},
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timestamp", "tool", "project", "scan", "standard"],
+      "properties": {
+        "timestamp": {"type": "string", "format": "date-time"},
+        "tool": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version"],
+          "properties": {"name": {"const": "CryptoInventory"}, "version": {"type": "string"}}
+        },
+        "project": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "bom-ref"],
+          "properties": {"name": {"type": "string"}, "bom-ref": {"type": "string"}}
+        },
+        "scan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["filesScanned", "filesSkipped", "filesWithErrors", "durationSeconds", "ignoredNonSecurityRandomCalls", "minimumReportedRisk", "configuration"],
+          "properties": {
+            "filesScanned": {"type": "integer", "minimum": 0},
+            "filesSkipped": {"type": "integer", "minimum": 0},
+            "filesWithErrors": {"type": "integer", "minimum": 0},
+            "durationSeconds": {"type": "number", "minimum": 0},
+            "ignoredNonSecurityRandomCalls": {"type": "integer", "minimum": 0},
+            "minimumReportedRisk": {"$ref": "#/$defs/risk"},
+            "configuration": {"type": "object"}
+          }
+        },
+        "standard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["inspiredBy", "compliant", "deviations"],
+          "properties": {
+            "inspiredBy": {"type": "string"},
+            "compliant": {"const": false},
+            "deviations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {"oneOf": [{"$ref": "#/$defs/cryptoAsset"}, {"$ref": "#/$defs/library"}]}
+    },
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["totalFindings", "byRisk", "byCategory", "highestRisk", "totalAssets", "totalLibraries", "quantumVulnerableAssets"],
+      "properties": {
+        "totalFindings": {"type": "integer", "minimum": 0},
+        "byRisk": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["critical", "high", "medium", "low", "info"],
+          "properties": {
+            "critical": {"type": "integer", "minimum": 0},
+            "high": {"type": "integer", "minimum": 0},
+            "medium": {"type": "integer", "minimum": 0},
+            "low": {"type": "integer", "minimum": 0},
+            "info": {"type": "integer", "minimum": 0}
+          }
+        },
+        "byCategory": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "highestRisk": {"oneOf": [{"$ref": "#/$defs/risk"}, {"type": "null"}]},
+        "totalAssets": {"type": "integer", "minimum": 0},
+        "totalLibraries": {"type": "integer", "minimum": 0},
+        "quantumVulnerableAssets": {"type": "integer", "minimum": 0}
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "kind", "message"],
+        "properties": {"file": {"type": "string"}, "kind": {"type": "string"}, "message": {"type": "string"}}
+      }
+    },
+    "skipped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "reason"],
+        "properties": {"file": {"type": "string"}, "reason": {"type": "string"}}
+      }
+    }
+  }
+}
